@@ -18,7 +18,7 @@ export function CitySearch() {
   const showList = query.trim().length > 0
 
   return (
-    <Command shouldFilter={false} className="rounded-lg border">
+    <Command>
       <CommandInput
         value={query}
         onValueChange={setQuery}
