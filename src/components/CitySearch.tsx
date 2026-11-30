@@ -37,9 +37,9 @@ export function CitySearch() {
                   setQuery('')
                 }}
               >
-                <span>{c.name}</span>
-                <span className="ml-auto text-xs text-muted-foreground">
-                  {c.province}
+                <span className="flex-1 truncate">{c.name}</span>
+                <span className="text-xs text-muted-foreground">
+                {c.province}
                 </span>
               </CommandItem>
             ))}

@@ -1,49 +1,50 @@
-import { CurrentCard } from '@/components/CurrentCard'
-import { DailyStrip } from '@/components/DailyStrip'
-import { MetricTabs } from '@/components/MetricTabs'
-import { ForecastChart } from '@/components/ForecastChart'
 import { useForecast } from '@/hooks/useForecast'
 import { useCityStore } from '@/store/useCityStore'
 import { CitySearch } from '@/components/CitySearch'
-import { Button } from '@/components/ui/button'
+import { CurrentCard } from '@/components/CurrentCard'
+import { MetricTabs } from '@/components/MetricTabs'
+import { ForecastChart } from '@/components/ForecastChart'
+import { DailyStrip } from '@/components/DailyStrip'
+import { DashboardSkeleton } from '@/components/DashboardSkeleton'
+import { ErrorState } from '@/components/ErrorState'
+import { EmptyState } from '@/components/EmptyState'
 
 export default function App() {
   const city = useCityStore((s) => s.city)
-  const clearCity = useCityStore((s) => s.clearCity)
-  const { data, isPending, isError, error, refetch } = useForecast(city)
+  const { data, isPending, isError, error, refetch, isFetching } = useForecast(city)
+
+  const renderContent = () => {
+    if (city === null) return <EmptyState />
+    if (isPending) return <DashboardSkeleton />
+    if (isError) {
+      return (
+        <ErrorState error={error} onRetry={() => refetch()} isRetrying={isFetching} />
+      )
+    }
+    return (
+      <div className="space-y-4">
+        <CurrentCard city={city} current={data.current} />
+        <div className="space-y-3">
+          <MetricTabs />
+          <ForecastChart data={data.hourly} currentTime={data.current.time} />
+        </div>
+        <DailyStrip data={data.daily} />
+      </div>
+    )
+  }
 
   return (
-    <div className="mx-auto max-w-xl p-4 space-y-4">
-      <CitySearch />
-
-      <div className="flex items-center gap-2">
-        <p>Kota: {city ? `${city.name}, ${city.province}` : '(belum dipilih)'}</p>
-        {city && (
-          <Button size="sm" variant="outline" onClick={clearCity}>
-            Kosongkan
-          </Button>
-        )}
-      </div>
-
-      {city === null ? (
-        <p>Pilih kota dulu</p>
-      ) : isPending ? (
-        <p>Memuat...</p>
-      ) : isError ? (
-        <div>
-          <p className="text-red-600">Error: {error.message}</p>
-          <Button onClick={() => refetch()}>Coba lagi</Button>
-        </div>
-      ) : (
-        <div className="space-y-4">
-          <CurrentCard city={city} current={data.current} />
-          <div className="space-y-3">
-            <MetricTabs />
-            <ForecastChart data={data.hourly} currentTime={data.current.time} />
-          </div>
-          <DailyStrip data={data.daily} />
-        </div>
-      )}
+    <div className="min-h-screen bg-background text-foreground">
+      <main className="mx-auto max-w-3xl space-y-4 px-4 py-6 sm:px-6 sm:py-10">
+        <header className="space-y-1">
+          <h1 className="text-2xl font-bold sm:text-3xl">Cuaca Indonesia</h1>
+          <p className="text-sm text-muted-foreground">
+            Prakiraan cuaca kota dan kabupaten di Indonesia
+          </p>
+        </header>
+        <CitySearch />
+        {renderContent()}
+      </main>
     </div>
   )
 }
