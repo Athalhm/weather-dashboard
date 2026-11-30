@@ -1,3 +1,5 @@
+import { CurrentCard } from '@/components/CurrentCard'
+import { DailyStrip } from '@/components/DailyStrip'
 import { MetricTabs } from '@/components/MetricTabs'
 import { ForecastChart } from '@/components/ForecastChart'
 import { useForecast } from '@/hooks/useForecast'
@@ -33,9 +35,13 @@ export default function App() {
           <Button onClick={() => refetch()}>Coba lagi</Button>
         </div>
       ) : (
-        <div className="space-y-3">
-          <MetricTabs />
-          <ForecastChart data={data.hourly} currentTime={data.current.time} />
+        <div className="space-y-4">
+          <CurrentCard city={city} current={data.current} />
+          <div className="space-y-3">
+            <MetricTabs />
+            <ForecastChart data={data.hourly} currentTime={data.current.time} />
+          </div>
+          <DailyStrip data={data.daily} />
         </div>
       )}
     </div>
