@@ -1,3 +1,4 @@
+import { MetricTabs } from '@/components/MetricTabs'
 import { ForecastChart } from '@/components/ForecastChart'
 import { useForecast } from '@/hooks/useForecast'
 import { useCityStore } from '@/store/useCityStore'
@@ -32,7 +33,10 @@ export default function App() {
           <Button onClick={() => refetch()}>Coba lagi</Button>
         </div>
       ) : (
-        <ForecastChart data={data.hourly} />
+        <div className="space-y-3">
+          <MetricTabs />
+          <ForecastChart data={data.hourly} currentTime={data.current.time} />
+        </div>
       )}
     </div>
   )
