@@ -44,6 +44,18 @@ export default function App() {
         </header>
         <CitySearch />
         {renderContent()}
+        <footer className="pt-4 text-center text-xs text-muted-foreground">
+          Data cuaca dari{' '}
+          <a
+            href="https://open-meteo.com/"
+            target="_blank"
+            rel="noreferrer"
+            className="underline underline-offset-2 hover:text-foreground"
+          >
+            Open-Meteo
+          </a>{' '}
+          (CC BY 4.0). Koordinat kota dari data wilayah BMKG.
+        </footer>
       </main>
     </div>
   )
