@@ -10,19 +10,11 @@ import {
 import type { HourlyPoint } from '@/api/forecast'
 import { METRICS } from '@/lib/metrics'
 import { useChartStore } from '@/store/useChartStore'
+import { formatDay, formatHour } from '@/lib/format'
 
 type ForecastChartProps = {
   data: HourlyPoint[]
   currentTime: string
-}
-
-const DAYS = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab']
-
-const formatHour = (time: string) => time.slice(11, 16)
-
-const formatDay = (time: string) => {
-  const date = new Date(`${time.slice(0, 10)}T00:00:00`)
-  return `${DAYS[date.getDay()]} ${time.slice(8, 10)}`
 }
 
 export function ForecastChart({ data, currentTime }: ForecastChartProps) {
