@@ -1,32 +1,25 @@
 import { useForecast } from '@/hooks/useForecast'
 import { useCityStore } from '@/store/useCityStore'
-import { searchCities } from '@/lib/cities'
+import { CitySearch } from '@/components/CitySearch'
 import { Button } from '@/components/ui/button'
-
-const bandung = searchCities('kota bandung')[0]
-const jayapura = searchCities('kota jayapura')[0]
-
-function CityButtons() {
-  const setCity = useCityStore((s) => s.setCity)
-  const clearCity = useCityStore((s) => s.clearCity)
-
-  return (
-    <div className="flex gap-2">
-      <Button onClick={() => setCity(bandung)}>Bandung</Button>
-      <Button onClick={() => setCity(jayapura)}>Jayapura</Button>
-      <Button variant="outline" onClick={clearCity}>Kosongkan</Button>
-    </div>
-  )
-}
 
 export default function App() {
   const city = useCityStore((s) => s.city)
+  const clearCity = useCityStore((s) => s.clearCity)
   const { data, isPending, isError, error, refetch } = useForecast(city)
 
   return (
-    <div className="p-4 space-y-4">
-      <CityButtons />
-      <p>Kota: {city?.name ?? '(belum dipilih)'}</p>
+    <div className="mx-auto max-w-xl p-4 space-y-4">
+      <CitySearch />
+
+      <div className="flex items-center gap-2">
+        <p>Kota: {city ? `${city.name}, ${city.province}` : '(belum dipilih)'}</p>
+        {city && (
+          <Button size="sm" variant="outline" onClick={clearCity}>
+            Kosongkan
+          </Button>
+        )}
+      </div>
 
       {city === null ? (
         <p>Pilih kota dulu</p>
