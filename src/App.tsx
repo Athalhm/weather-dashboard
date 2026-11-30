@@ -1,3 +1,4 @@
+import { ForecastChart } from '@/components/ForecastChart'
 import { useForecast } from '@/hooks/useForecast'
 import { useCityStore } from '@/store/useCityStore'
 import { CitySearch } from '@/components/CitySearch'
@@ -31,9 +32,7 @@ export default function App() {
           <Button onClick={() => refetch()}>Coba lagi</Button>
         </div>
       ) : (
-        <pre className="text-xs overflow-auto max-h-96 bg-muted p-2 rounded">
-          {JSON.stringify(data.current, null, 2)}
-        </pre>
+        <ForecastChart data={data.hourly} />
       )}
     </div>
   )
